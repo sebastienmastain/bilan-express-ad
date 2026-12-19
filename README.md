@@ -26,7 +26,8 @@ Un contrôle qui ne peut pas être fait (droit manquant, contrôleur injoignable
 Sur un PC ou un serveur **membre du domaine**, avec un compte du domaine :
 
 1. Téléchargez le ZIP, faites un clic droit > « Extraire tout… ».
-2. Double-cliquez sur **« Lancer le bilan AD »**.
+2. Double-cliquez sur **« Lancer le bilan AD »**.  
+   Si Windows affiche « Windows a protégé votre ordinateur » (le fichier vient d'Internet) : **Informations complémentaires** > **Exécuter quand même**.
 3. Tapez le nom du client et cliquez « Lancer le bilan ». Le rapport s'ouvre tout seul à la fin (Ctrl+P pour en faire un PDF).
 
 **Ou en une commande**, depuis la [PowerShell Gallery](https://www.powershellgallery.com/packages/Bilan-Express-AD) :
@@ -36,6 +37,8 @@ Install-Script -Name Bilan-Express-AD -Scope CurrentUser
 Set-ExecutionPolicy -Scope Process Bypass -Force
 Bilan-Express-AD.ps1 -Client "Cabinet Martin"
 ```
+
+Windows peut poser une ou deux questions (installer « NuGet », faire confiance à « PSGallery ») : répondez **O** (Oui).
 
 Prérequis : Windows 10 / 11 ou Windows Server, PowerShell 5.1, PC membre du domaine.
 
