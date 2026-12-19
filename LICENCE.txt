@@ -1,0 +1,9 @@
+﻿LICENCE D'UTILISATION - BILAN EXPRESS AD (PACTIO)
+(c) 2026 Sebastien Mastain - Tous droits reserves. Diffuse sous la marque Pactio.
+
+Bilan Express AD est gratuit.
+Vous pouvez : l'utiliser chez vous et chez vos clients, y compris dans un cadre professionnel ; l'adapter pour vos propres besoins.
+Il est interdit : de le revendre ; de le redistribuer ailleurs que depuis ses pages officielles (GitHub, PowerShell Gallery, Gumroad), modifié ou non.
+L'outil est fourni en l'état, sans garantie ; l'utilisateur reste responsable de son usage.
+Licence soumise au droit français.
+Contact : contact@serenit38.fr.
