@@ -11,15 +11,17 @@ Il donne une **note sur 100** et les **5 points les plus graves** de l'annuaire,
 
 | Thème | Exemples de points |
 |---|---|
-| Comptes à privilèges | trop d'administrateurs du domaine, administrateurs inutilisés mais actifs, mots de passe d'administrateurs qui n'expirent jamais, administrateurs dont le mot de passe peut être cassé hors ligne |
+| Comptes à privilèges | trop d'administrateurs du domaine, administrateurs inutilisés mais actifs, mots de passe d'administrateurs qui n'expirent jamais, administrateurs dont le mot de passe peut être cassé hors ligne, administrateurs sans authentification forte visible dans l'annuaire (« Protected Users », carte à puce exigée, politique d'authentification) |
 | Comptes | comptes sans pré-authentification Kerberos, comptes autorisés à ne pas avoir de mot de passe, compte Invité activé, comptes d'anciens utilisateurs encore actifs |
-| Mots de passe | longueur minimale, complexité, verrouillage après des erreurs, mots de passe lisibles dans les stratégies de groupe |
+| Mots de passe | longueur minimale (12 caractères minimum avec complexité, recommandation ANSSI), complexité, verrouillage après des erreurs, mots de passe lisibles dans les stratégies de groupe |
 | Ordinateurs | Windows sans mises à jour (contrôleurs de domaine compris), mot de passe administrateur local (LAPS), délégation sans limite, tout utilisateur peut ajouter des PC |
 | Domaine | annuaire lisible sans compte, corbeille de l'annuaire, niveau fonctionnel |
 
 Seuls les **5 points les plus graves** sont détaillés dans cette version gratuite. Pas de liste complète ni de correction : pour tout voir et corriger, il y a **[Pactio](https://www.pactio-it.fr)**.
 
 Un contrôle qui ne peut pas être fait (droit manquant, contrôleur injoignable) n'est jamais compté comme bon : la note reste prudente.
+Une double authentification faite hors de l'annuaire (Entra ID, Duo…) n'est pas visible depuis l'AD : le bilan le dit, il n'affirme jamais qu'elle manque.
+Si le poste n'est pas dans un domaine, ou si aucun contrôleur ne répond, le bilan s'arrête avec un message clair, sans rapport vide.
 
 ## Lancer le bilan
 
@@ -41,6 +43,14 @@ Bilan-Express-AD.ps1 -Client "Cabinet Martin"
 Windows peut poser une ou deux questions (installer « NuGet », faire confiance à « PSGallery ») : répondez **O** (Oui).
 
 Prérequis : Windows 10 / 11 ou Windows Server, PowerShell 5.1, PC membre du domaine.
+
+## Tests
+
+Chaque contrôle est une fonction testée avec des objets AD simulés (dossier `tests`, Pester 3.4 livré avec Windows ou plus récent) :
+
+```powershell
+Invoke-Pester .\tests
+```
 
 ## Aller plus loin
 

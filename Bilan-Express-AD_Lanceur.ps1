@@ -45,21 +45,21 @@ if (-not $domaine) {
 $Police      = New-Object System.Drawing.Font('Segoe UI', 10)
 $PoliceTitre = New-Object System.Drawing.Font('Segoe UI Semibold', 14)
 
-$f = New-Object System.Windows.Forms.Form
-$f.Text            = $Titre
-$f.StartPosition   = 'CenterScreen'
-$f.FormBorderStyle = 'FixedDialog'
-$f.MaximizeBox     = $false
-$f.MinimizeBox     = $false
-$f.ClientSize      = New-Object System.Drawing.Size(440, 270)
-$f.BackColor       = [System.Drawing.Color]::White
-$f.Font            = $Police
+$Fenetre = New-Object System.Windows.Forms.Form
+$Fenetre.Text            = $Titre
+$Fenetre.StartPosition   = 'CenterScreen'
+$Fenetre.FormBorderStyle = 'FixedDialog'
+$Fenetre.MaximizeBox     = $false
+$Fenetre.MinimizeBox     = $false
+$Fenetre.ClientSize      = New-Object System.Drawing.Size(440, 270)
+$Fenetre.BackColor       = [System.Drawing.Color]::White
+$Fenetre.Font            = $Police
 
 $bandeau = New-Object System.Windows.Forms.Panel
 $bandeau.Dock      = 'Top'
 $bandeau.Height    = 64
 $bandeau.BackColor = $Vert
-$f.Controls.Add($bandeau)
+$Fenetre.Controls.Add($bandeau)
 
 $lblTitre = New-Object System.Windows.Forms.Label
 $lblTitre.Text      = 'Bilan de l''annuaire (AD)'
@@ -81,26 +81,26 @@ $lblDom.Text      = "Domaine : $domaine"
 $lblDom.ForeColor = [System.Drawing.Color]::DimGray
 $lblDom.AutoSize  = $true
 $lblDom.Location  = New-Object System.Drawing.Point(20, 78)
-$f.Controls.Add($lblDom)
+$Fenetre.Controls.Add($lblDom)
 
 $lblClient = New-Object System.Windows.Forms.Label
 $lblClient.Text     = 'Nom du client (affiché sur le rapport) :'
 $lblClient.AutoSize = $true
 $lblClient.Location = New-Object System.Drawing.Point(20, 106)
-$f.Controls.Add($lblClient)
+$Fenetre.Controls.Add($lblClient)
 
 $txtClient = New-Object System.Windows.Forms.TextBox
 $txtClient.Location = New-Object System.Drawing.Point(22, 130)
 $txtClient.Size     = New-Object System.Drawing.Size(396, 26)
 $txtClient.Text     = 'Client'
-$f.Controls.Add($txtClient)
+$Fenetre.Controls.Add($txtClient)
 
 $lblAide = New-Object System.Windows.Forms.Label
 $lblAide.Text      = 'Environ 1 à 2 minutes. Un compte utilisateur du domaine suffit.'
 $lblAide.ForeColor = [System.Drawing.Color]::DimGray
 $lblAide.AutoSize  = $true
 $lblAide.Location  = New-Object System.Drawing.Point(20, 168)
-$f.Controls.Add($lblAide)
+$Fenetre.Controls.Add($lblAide)
 
 $btnLancer = New-Object System.Windows.Forms.Button
 $btnLancer.Text      = 'Lancer le bilan'
@@ -111,18 +111,18 @@ $btnLancer.ForeColor = [System.Drawing.Color]::White
 $btnLancer.FlatStyle = 'Flat'
 $btnLancer.FlatAppearance.BorderSize = 0
 $btnLancer.DialogResult = 'OK'
-$f.Controls.Add($btnLancer)
-$f.AcceptButton = $btnLancer
+$Fenetre.Controls.Add($btnLancer)
+$Fenetre.AcceptButton = $btnLancer
 
 $btnAnnuler = New-Object System.Windows.Forms.Button
 $btnAnnuler.Text     = 'Annuler'
 $btnAnnuler.Size     = New-Object System.Drawing.Size(110, 38)
 $btnAnnuler.Location = New-Object System.Drawing.Point(118, 212)
 $btnAnnuler.DialogResult = 'Cancel'
-$f.Controls.Add($btnAnnuler)
-$f.CancelButton = $btnAnnuler
+$Fenetre.Controls.Add($btnAnnuler)
+$Fenetre.CancelButton = $btnAnnuler
 
-if ($f.ShowDialog() -ne 'OK') { exit 0 }
+if ($Fenetre.ShowDialog() -ne 'OK') { exit 0 }
 
 # --- Lancement ---------------------------------------------------------------------
 $client = ($txtClient.Text -replace '[\\/:*?"<>|]', '').Trim()
@@ -152,8 +152,8 @@ while ((Get-Date) -lt $limite) {
 # SIG # Begin signature block
 # MIInXgYJKoZIhvcNAQcCoIInTzCCJ0sCAQExDzANBglghkgBZQMEAgEFADB5Bgor
 # BgEEAYI3AgEEoGswaTA0BgorBgEEAYI3AgEeMCYCAwEAAAQQH8w7YFlLCE63JNLG
-# KX7zUQIBAAIBAAIBAAIBAAIBADAxMA0GCWCGSAFlAwQCAQUABCDmUwL1C1IUxC+2
-# MV8iw5BR+wbr/m4ImOuZ9i2m6Xp6hqCCIBIwggXJMIIEsaADAgECAhAbtY8lKt8j
+# KX7zUQIBAAIBAAIBAAIBAAIBADAxMA0GCWCGSAFlAwQCAQUABCAOXJl/iaWHv/sv
+# wLmDtDyqj/eYFiIA+atCjIlfqnKiXqCCIBIwggXJMIIEsaADAgECAhAbtY8lKt8j
 # AEkoya49fu0nMA0GCSqGSIb3DQEBDAUAMH4xCzAJBgNVBAYTAlBMMSIwIAYDVQQK
 # ExlVbml6ZXRvIFRlY2hub2xvZ2llcyBTLkEuMScwJQYDVQQLEx5DZXJ0dW0gQ2Vy
 # dGlmaWNhdGlvbiBBdXRob3JpdHkxIjAgBgNVBAMTGUNlcnR1bSBUcnVzdGVkIE5l
@@ -329,36 +329,36 @@ while ((Get-Date) -lt $limite) {
 # A1UEAxMbQ2VydHVtIENvZGUgU2lnbmluZyAyMDIxIENBAhAypfw8hl+z1GOu260H
 # HlxgMA0GCWCGSAFlAwQCAQUAoIGEMBgGCisGAQQBgjcCAQwxCjAIoAKAAKECgAAw
 # GQYJKoZIhvcNAQkDMQwGCisGAQQBgjcCAQQwHAYKKwYBBAGCNwIBCzEOMAwGCisG
-# AQQBgjcCARUwLwYJKoZIhvcNAQkEMSIEID9iuftYu9GwWZb8BB5Cgrvc/xJzbtAr
-# cJt3c2m6mSenMA0GCSqGSIb3DQEBAQUABIIBgK3qtv0ciKYhEUgXWTftocAw5m84
-# 72IVgXafCSlEYVE+AdsMMdQss2r/IkUPhUC1ApVMEVz9aIIgyyodC5SCW2fUI2Qv
-# 23ZZZzv++8vKl5JzmQ8/VE6ICPjRyBszT1heEFVFpl2fy1PsBtdquBSwaWB3dLe3
-# xtDOc9ibqNeH2BUsXvSgUEdWInY1XBLOgJP7vB4iHsrZ9qauzld9YGe/RfXG+Qnw
-# S5SjzJJdVH+tXvIaIny5UtMIL9KyO1VW0/fAYmaFIyZuSmSemiemwsAQaG02RSpz
-# iF6GOQYqcCqY0GAZnuLGi4/g6TaOlbk8tCGKZjmUzG5tWLWNJaxXsPCiytYdTWs+
-# VwO5aMynYi1+BNrG/Oq6EN5ENue2v+nLTu3p3S/+QxfBIaby1zouOuQjukGHPZFR
-# TyVXrLuolX+UfO+RK7O1sYbtXVZ4n6Z75upz9xNiVzZgzia+1EvpLbKWZyx727q3
-# i8Jm2Oba4l2exIFT59XAy2xx/VRxhZUuCRegAaGCBAIwggP+BgkqhkiG9w0BCQYx
+# AQQBgjcCARUwLwYJKoZIhvcNAQkEMSIEILkVNAntISqC0S8VHTu1ZLswBUzOvMRR
+# nL/dGq+VnzCEMA0GCSqGSIb3DQEBAQUABIIBgHk6ZayiZ+yKjYu3/LeWbQD0qIl/
+# wJ+HqC01fSrk2WdDu1ltgE61WySeaC1DqbuTVUmGCCqWRYpfKCHjeb1a58Ds5Xst
+# jYs5UrfCZVQtS9vmg28AzCTDXgoqh6OHI/WfCBXDaw9vZ00qkrky56wtr8L3l9Zf
+# OQbpy86mZKJ6sgEDkKNuMkoAShQPkSXD+7LHx351by5oOBpcWdq3Nn3pnxhow+aH
+# 22j+tJ41rNZ5/W7blpEVyPLwL/nEwI/xmbN17jOrRGNMFyGpWMS94+5BYXFGFbp9
+# 1R2IzEZlCmIgV5swX73jJegdophbYPLCeqdE2v2D6X1Q3q3whZF4SleoN0UKYFsA
+# eKkIvjQKUg7DWO+IR9FJ4L6DHAflrhhH6ClGIlnHGK4g6i2QyEVj8UmCUlif1RVD
+# tosJUG7iBZ+MidoE8AEEhnxp0XzqCh7+ClCDB/TQziQOMocGLrB2bFr8UVO/gFds
+# TE14R2W8XWBOiLqwyznnTX0Zx3zEh2dDFMO6f6GCBAIwggP+BgkqhkiG9w0BCQYx
 # ggPvMIID6wIBATBqMFYxCzAJBgNVBAYTAlBMMSEwHwYDVQQKExhBc3NlY28gRGF0
 # YSBTeXN0ZW1zIFMuQS4xJDAiBgNVBAMTG0NlcnR1bSBUaW1lc3RhbXBpbmcgMjAy
 # MSBDQQIQKPB3wRw2vf5fdDJHcCcuAzANBglghkgBZQMEAgIFAKCCAVYwGgYJKoZI
-# hvcNAQkDMQ0GCyqGSIb3DQEJEAEEMBwGCSqGSIb3DQEJBTEPFw0yNjEyMTkxODA1
-# MjRaMDcGCyqGSIb3DQEJEAIvMSgwJjAkMCIEIIW+kOEK0kONfMkotq9IsJqyCBd8
-# 7PiwEmxY05EFJcQ8MD8GCSqGSIb3DQEJBDEyBDBGjIoteKW4LZ2BMwNCoy/yad/M
-# /mz2GNPH0lDqG3DwIEQvJq+tfj/4NClG8uENbAwwgZ8GCyqGSIb3DQEJEAIMMYGP
+# hvcNAQkDMQ0GCyqGSIb3DQEJEAEEMBwGCSqGSIb3DQEJBTEPFw0yNjEyMjExMjAz
+# NDJaMDcGCyqGSIb3DQEJEAIvMSgwJjAkMCIEIIW+kOEK0kONfMkotq9IsJqyCBd8
+# 7PiwEmxY05EFJcQ8MD8GCSqGSIb3DQEJBDEyBDDWrdLn7araQdLKgMm0BH5HHcBj
+# /m5V8J2WmNuGq1VuF1gTjCtm3aHzYWfcbn8riLswgZ8GCyqGSIb3DQEJEAIMMYGP
 # MIGMMIGJMIGGBBRXFGhBDKha80JO+RZKUTYQ9NONmDBuMFqkWDBWMQswCQYDVQQG
 # EwJQTDEhMB8GA1UEChMYQXNzZWNvIERhdGEgU3lzdGVtcyBTLkEuMSQwIgYDVQQD
 # ExtDZXJ0dW0gVGltZXN0YW1waW5nIDIwMjEgQ0ECECjwd8EcNr3+X3QyR3AnLgMw
-# DQYJKoZIhvcNAQEBBQAEggIAs/sVSTclwFdvHgk6z9/C7AAyMd3RhsWXxXVbf40i
-# pJ1qPpp6ap3VPoaZG8cERjQHEfnhVN/bd/Erh34dnZGxteWMnaW3lc6SDDMtjQyl
-# JwE80SG1jM7FGRwmRQwGEbGGCsicZVCF73rGkZqVGNn4nbodzyhd6Z5nAc7dheN4
-# dlV+fVkLUztQeuiJuckNb28SAba67+GQbtUO8gp/jY84e5N7G/xDIVdY9vt94O89
-# gV9W4eIb375lKyYWrfkB88+TSDRimGaxlAqQ2E+PkYMoufMfxkQbfpyKIFhuy5cP
-# d36A+62ui9loZg9J3j+mEP1+Cfs2pfbpca6F2unSn0N5y8QxJd5/+pkcB/jEbHAd
-# Fg73nLBWs8Amw5lASb+23eD2QAKu3a4zHm9ecWpBwK7NEnmZx3S++0191G8bLYlY
-# h+S67nqmAteg80l+1a4fyRFEngSu/nuEH3yS7q8HjtfsIqcDL6FDITu/0H1ekUP7
-# u91DGa4tVfMBipW4ZJbybBrv57cfH5/f/bYx/OGdLQv32OyQMmYA5B97O7WpZRqE
-# LtyPNuWfVxMuE781mcHI5saCiyn+LL8gQR33F0uDaao/VaBimjzv4H/AYeHNytCy
-# Tl+Ig3PxALxsrlD34FHIGSJfp6wh00YR15iPvtR6C2Dmie4z9lNSBBFYbMx0gZ0Q
-# pN0=
+# DQYJKoZIhvcNAQEBBQAEggIAT4/Muag4/NaulbBvLZYT0a26Q3zvJfEx/OaFZO+Z
+# LOUfV3gb/6XYPkWb69m4afWEgtSTwApyjwL0MTxXm8cQrJMF7fyybvGRRPCB5y3F
+# jW5H6ZFxL7FiGj6qo3O97tyVVmFnj617dcXF2VRVIAqU8UyN+9ODZYqUtb3jDLiW
+# TIJxiWhsHQ7amw5uFe4UKHI7WI04zvsz5E4DlscIFYv3wfUjr32yaoMF4ybIwQop
+# EGtTSBrJOJiWqtKNP63SsD1EQ5H3n1Tjno98vfjkURAaGJ/fLbDqVP3Dus1lnpuh
+# wLxU1T2Pg5LZoxtmSxNgx5L3c+BOFZt6Xi1sKd/uyLhPen1c1agiOAtlf8W1pGZs
+# 00iA40g9dBctHczoq8vvOy0Jq8XmhmT2xbhrjxdajs2LhoH1Gk4kUqhq+YEWAVYA
+# IuU2c9amKfXSIlM+vrCpZ2ewSI/iKBytQ5wJt9ZL3/if0Z+rPvSxZ3IywdCbm/FZ
+# 1kYtiuFn36oaPI4UAzMMusWS8QFylTT9y4yLCPI1AYOQ8xWLQ0qyv6yiEymI/8SC
+# TBtRHJPcJVV2AvpQzsDcduw8noyZ4b44QZb3/XK4MfKv9UqyN9AdVRXrY54Gps07
+# yK1/hG6N9YhzBKz/R7cWUJ9ID3WDGSnKNHijVfiARHVQj+I9+q3jlziO74iUB0m4
+# m30=
 # SIG # End signature block
